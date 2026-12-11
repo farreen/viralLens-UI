@@ -1,20 +1,31 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 export async function apiRequest<T>(
   endpoint: string,
+  getToken: () => Promise<string | null>,
   options?: RequestInit,
 ): Promise<T> {
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options?.headers,
-    },
-  });
+  const token = await getToken();
 
-  if (!response.ok) {
-    throw new Error("API request failed");
+  if (!token) {
+    throw new Error("Authentication token not found. Please sign in.");
   }
 
-  return response.json();
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api${endpoint}`,
+    {
+      ...options,
+      headers: {
+        ...options?.headers,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || `API failed: ${response.status}`);
+  }
+
+  return result;
 }
