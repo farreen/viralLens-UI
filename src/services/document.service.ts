@@ -10,7 +10,7 @@ export async function uploadDocument(
   formData.append("file", file);
 
   return apiRequest<UploadResponseType>(
-    "/documents/upload-test",
+    "/documents/upload",
     getToken,
     {
       method: "POST",

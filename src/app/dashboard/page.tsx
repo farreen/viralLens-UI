@@ -15,9 +15,7 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<UploadResponseType | null>(null);
 
-  function handleFileChange(
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) {
+  function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const selectedFile = event.target.files?.[0];
 
     setError("");
@@ -57,9 +55,7 @@ export default function DashboardPage() {
 
       setResult(response);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Upload failed.",
-      );
+      setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
       setLoading(false);
     }
@@ -76,7 +72,6 @@ export default function DashboardPage() {
   return (
     <main className="min-h-screen bg-slate-950 px-6 py-12 text-white">
       <div className="mx-auto max-w-4xl">
-
         <h1 className="text-3xl font-bold">ViralLens</h1>
 
         <p className="mt-2 text-slate-400">
@@ -85,10 +80,7 @@ export default function DashboardPage() {
 
         {/* Upload section */}
         <section className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-
-          <h2 className="text-xl font-semibold">
-            Upload PDF
-          </h2>
+          <h2 className="text-xl font-semibold">Upload PDF</h2>
 
           <input
             ref={fileInputRef}
@@ -105,9 +97,7 @@ export default function DashboardPage() {
           >
             <span className="text-3xl">📄</span>
             <p className="mt-3">Choose a PDF file</p>
-            <p className="mt-1 text-sm text-slate-400">
-              Maximum size: 10 MB
-            </p>
+            <p className="mt-1 text-sm text-slate-400">Maximum size: 10 MB</p>
           </button>
 
           {file && (
@@ -132,23 +122,18 @@ export default function DashboardPage() {
               {error}
             </p>
           )}
-
         </section>
 
         {/* Upload result */}
         {result && (
           <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-
             <h2 className="text-xl font-semibold text-green-400">
               ✓ Document processed successfully
             </h2>
 
-            <p className="mt-3 text-slate-400">
-              {result.filename}
-            </p>
+            <p className="mt-3 text-slate-400">{result.filename}</p>
 
             <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
-
               <div className="rounded-xl bg-slate-800 p-4">
                 <p className="text-sm text-slate-400">File size</p>
                 <h3 className="mt-2 text-xl font-bold">
@@ -158,26 +143,19 @@ export default function DashboardPage() {
 
               <div className="rounded-xl bg-slate-800 p-4">
                 <p className="text-sm text-slate-400">Pages</p>
-                <h3 className="mt-2 text-xl font-bold">
-                  {result.totalPages}
-                </h3>
+                <h3 className="mt-2 text-xl font-bold">{result.totalPages}</h3>
               </div>
 
               <div className="rounded-xl bg-slate-800 p-4">
                 <p className="text-sm text-slate-400">Chunks</p>
-                <h3 className="mt-2 text-xl font-bold">
-                  {result.totalChunks}
-                </h3>
+                <h3 className="mt-2 text-xl font-bold">{result.totalChunks}</h3>
               </div>
-
             </div>
 
-            <h3 className="mb-4 mt-8 font-semibold">
-              Extracted chunks
-            </h3>
+            <h3 className="mb-4 mt-8 font-semibold">Extracted chunks</h3>
 
-            <div className="space-y-4">
-              {result.chunks.map((chunk) => (
+            {/* <div className="space-y-4">
+              {result?.chunks?.map((chunk) => (
                 <div
                   key={chunk.chunkIndex}
                   className="rounded-xl border border-slate-800 bg-slate-950 p-4"
@@ -197,11 +175,37 @@ export default function DashboardPage() {
                   </p>
                 </div>
               ))}
-            </div>
+            </div> */}
 
+            <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+              <h3 className="font-semibold text-green-400">
+                Document saved successfully
+              </h3>
+
+              <div className="mt-4 space-y-3 text-sm">
+                <p>
+                  <span className="text-slate-400">Document ID: </span>
+                  {result.documentId}
+                </p>
+
+                <p>
+                  <span className="text-slate-400">Version ID: </span>
+                  {result.versionId}
+                </p>
+
+                <p>
+                  <span className="text-slate-400">Status: </span>
+                  {result.status}
+                </p>
+
+                <p>
+                  <span className="text-slate-400">Total chunks saved: </span>
+                  {result.totalChunks}
+                </p>
+              </div>
+            </div>
           </section>
         )}
-
       </div>
     </main>
   );
