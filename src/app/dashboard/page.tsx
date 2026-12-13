@@ -112,7 +112,7 @@ export default function DashboardPage() {
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900">
-                Virallens
+                ViralLens
               </h1>
               <p className="hidden text-[11px] text-slate-500 sm:block">
                 Your AI document workspace
@@ -372,7 +372,7 @@ export default function DashboardPage() {
         {/* Footer */}
         <footer className="mt-12 border-t border-slate-200 py-6 text-center">
           <p className="text-xs text-slate-400">
-            Virallens · AI-powered document intelligence
+            ViralLens · AI-powered document intelligence
           </p>
         </footer>
       </div>
