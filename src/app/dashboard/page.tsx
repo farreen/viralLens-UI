@@ -6,6 +6,9 @@ import { useAuth } from "@clerk/nextjs";
 import { uploadDocument } from "@/src/services/document.service";
 import type { UploadResponseType } from "@/src/types/document";
 import ChatPanel from "@/src/components/chat/ChatPanel";
+import Header from "@/src/components/dashboard/Header";
+import Welcome from "@/src/components/dashboard/Welcome";
+import Footer from "@/src/components/dashboard/Footer";
 
 export default function DashboardPage() {
   const { getToken, isLoaded, isSignedIn } = useAuth();
@@ -104,48 +107,11 @@ export default function DashboardPage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       {/* Navigation */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
-              V
-            </div>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900">
-                ViralLens
-              </h1>
-              <p className="hidden text-[11px] text-slate-500 sm:block">
-                Your AI document workspace
-              </p>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="text-xs font-medium text-emerald-700">
-              AI Workspace
-            </span>
-          </div>
-        </div>
-      </header>
-
+      <Header />
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
         {/* Welcome section */}
-        <section className="mb-9">
-          <p className="text-sm font-medium text-blue-600">
-            YOUR WORKSPACE
-          </p>
-
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Chat with your documents.
-          </h2>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
-            Upload a PDF, let AI understand its content, and get answers
-            directly from your documents.
-          </p>
-        </section>
-
+        <Welcome />
         {/* Upload section */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -205,9 +171,7 @@ export default function DashboardPage() {
               Browse files
             </button>
 
-            <p className="mt-4 text-xs text-slate-400">
-              Supported format: PDF
-            </p>
+            <p className="mt-4 text-xs text-slate-400">Supported format: PDF</p>
           </div>
 
           {/* Selected file */}
@@ -270,8 +234,8 @@ export default function DashboardPage() {
           </button>
 
           <p className="mt-3 text-xs leading-5 text-slate-400">
-            Your document will be processed to make its content searchable
-            by AI.
+            Your document will be processed to make its content searchable by
+            AI.
           </p>
         </section>
 
@@ -341,8 +305,6 @@ export default function DashboardPage() {
                   </p>
                 </div>
               </div>
-
-             
             </div>
           </section>
         )}
@@ -351,9 +313,7 @@ export default function DashboardPage() {
         {result && result.status === "ready" && (
           <section className="mt-10">
             <div className="mb-5">
-              <p className="text-sm font-medium text-blue-600">
-                AI ASSISTANT
-              </p>
+              <p className="text-sm font-medium text-blue-600">AI ASSISTANT</p>
               <h3 className="mt-1 text-2xl font-bold text-slate-900">
                 Ask your document
               </h3>
@@ -362,19 +322,12 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <ChatPanel
-              documentId={result.documentId}
-              getToken={getToken}
-            />
+            <ChatPanel documentId={result.documentId} getToken={getToken} />
           </section>
         )}
 
         {/* Footer */}
-        <footer className="mt-12 border-t border-slate-200 py-6 text-center">
-          <p className="text-xs text-slate-400">
-            ViralLens · AI-powered document intelligence
-          </p>
-        </footer>
+        <Footer />
       </div>
     </main>
   );

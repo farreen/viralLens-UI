@@ -1,11 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
-import {
-  askDocument,
-  type ChatSource,
-} from "@/src/services/chat.service";
+import { askDocument, type ChatSource } from "@/src/services/chat.service";
 
 interface Message {
   id: number;
@@ -19,10 +15,7 @@ interface ChatPanelProps {
   getToken: () => Promise<string | null>;
 }
 
-export default function ChatPanel({
-  documentId,
-  getToken,
-}: ChatPanelProps) {
+export default function ChatPanel({ documentId, getToken }: ChatPanelProps) {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
@@ -45,11 +38,7 @@ export default function ChatPanel({
     setLoading(true);
 
     try {
-      const response = await askDocument(
-        documentId,
-        trimmedQuestion,
-        getToken,
-      );
+      const response = await askDocument(documentId, trimmedQuestion, getToken);
 
       const assistantMessage: Message = {
         id: Date.now() + 1,
@@ -58,16 +47,9 @@ export default function ChatPanel({
         sources: response.sources,
       };
 
-      setMessages((previous) => [
-        ...previous,
-        assistantMessage,
-      ]);
+      setMessages((previous) => [...previous, assistantMessage]);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to get an answer.",
-      );
+      setError(err instanceof Error ? err.message : "Unable to get an answer.");
     } finally {
       setLoading(false);
     }
@@ -103,9 +85,7 @@ export default function ChatPanel({
           <div
             key={message.id}
             className={`flex ${
-              message.role === "user"
-                ? "justify-end"
-                : "justify-start"
+              message.role === "user" ? "justify-end" : "justify-start"
             }`}
           >
             <div
@@ -118,30 +98,6 @@ export default function ChatPanel({
               <p className="whitespace-pre-wrap text-sm leading-7">
                 {message.content}
               </p>
-
-              {/* Sources */}
-              {message.role === "assistant" &&
-                message.sources &&
-                message.sources.length > 0 && (
-                  <div className="mt-4 border-t border-slate-200 pt-3">
-                    <p className="mb-2 text-xs font-semibold text-slate-500">
-                      Sources
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {message.sources.map((source, index) => (
-                        <span
-                          key={`${source.chunkIndex}-${index}`}
-                          className="rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-700"
-                        >
-                          Page {source.pageNumber ?? "Unknown"}
-                          {" · "}
-                          Chunk {source.chunkIndex + 1}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
             </div>
           </div>
         ))}
