@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ViralLens",
+  title: "QueryDocs",
   description: "Chat with your documents using AI",
 };
 
